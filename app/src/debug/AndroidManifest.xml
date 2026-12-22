@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".ComponentsCatalogActivity"
+            android:exported="true"
+            android:label="Magnet UI Catalog"
+            android:theme="@style/Theme.Magnet" />
+        <activity
+            android:name=".ScreenshotPreviewActivity"
+            android:exported="true"
+            android:label="Magnet Screenshot Preview"
+            android:theme="@style/Theme.Magnet" />
+    </application>
+</manifest>

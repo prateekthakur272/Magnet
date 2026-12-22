@@ -1,0 +1,43 @@
+# Magnet — marketplace listing.
+# Read by the marketplace from the default branch of this repo.
+# Modeled on Xenora's listing (Xenora/.marketplace/app-info.yaml).
+
+name: Magnet
+tagline: A crisp, flat, open-source Android download manager built with Kotlin and Jetpack Compose.
+
+description: |
+  Magnet is a native Android download manager built with Kotlin, Jetpack Compose
+  and Material 3. Designed with a warm paper-and-ink aesthetic, sharp borders,
+  zero drop shadows, and utilitarian monospace typography, it keeps every
+  transfer fast to scan and easy to control.
+
+  Manage direct HTTP/HTTPS downloads, magnet links, and video URLs from one
+  queue. Filter by status (All, Active, Paused, Done, Errors), pause or resume
+  all at once, detect copied links from your clipboard, and inspect detailed
+  metadata, speeds, ETAs, and progress in the Download Detail view.
+
+  Subscribe to RSS feeds with background sync, search across configured
+  providers, and browse with a built-in WebView featuring ad blocking,
+  bookmarks, history, and automatic media sniffing. Control when downloads run
+  with Wi-Fi only, charging only, schedule, and concurrency rules — plus JSON
+  backup and restore and a built-in Open source licenses viewer.
+
+category: Utilities
+
+# Native Android app (Kotlin, Jetpack Compose).
+supported_os:
+  - android
+
+developer: Prateek Thakur
+website: https://github.com/prateekthakur272/Magnet
+support_url: https://github.com/prateekthakur272/Magnet/issues
+
+tags:
+  - download-manager
+  - torrent
+  - rss
+  - browser
+  - open-source
+  - android
+  - kotlin
+  - jetpack-compose

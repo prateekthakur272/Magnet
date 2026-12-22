@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="magnet_notif_card_bg">#FFFFFFFF</color>
+    <color name="magnet_notif_recessed">#FFECE9E0</color>
+    <color name="magnet_notif_ink_primary">#FF141619</color>
+    <color name="magnet_notif_ink_secondary">#FF4B5563</color>
+    <color name="magnet_notif_ink_rule">#FF1D2228</color>
+    <color name="magnet_notif_green">#FF22C55E</color>
+    <color name="magnet_notif_amber">#FFF59E0B</color>
+    <color name="magnet_notif_blue">#FF38BDF8</color>
+    <color name="magnet_notif_orange">#FFFB923C</color>
+    <color name="magnet_notif_red">#FFEF4444</color>
+    <color name="magnet_notif_on_accent">#FF0A0C0E</color>
+</resources>
