@@ -7,6 +7,8 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import io.github.prateekthakur272.magnet.domain.model.AppIcon
 import io.github.prateekthakur272.magnet.domain.model.AppSettings
 import io.github.prateekthakur272.magnet.domain.model.VideoFormatOption
 import kotlinx.coroutines.flow.Flow
@@ -30,6 +32,8 @@ class SettingsPreferencesDataSource @Inject constructor(
         val SCHEDULE_ENABLED = booleanPreferencesKey("schedule_enabled")
         val SCHEDULE_START_HOUR = intPreferencesKey("schedule_start_hour")
         val SCHEDULE_END_HOUR = intPreferencesKey("schedule_end_hour")
+        val APP_ICON = stringPreferencesKey("app_icon")
+        val ENABLED_APP_ICONS = stringSetPreferencesKey("enabled_app_icons")
     }
 
     val settings: Flow<AppSettings> = dataStore.data
@@ -53,6 +57,17 @@ class SettingsPreferencesDataSource @Inject constructor(
                 scheduleEnabled = prefs[Keys.SCHEDULE_ENABLED] ?: false,
                 scheduleStartHour = prefs[Keys.SCHEDULE_START_HOUR] ?: 22,
                 scheduleEndHour = prefs[Keys.SCHEDULE_END_HOUR] ?: 6,
+                appIcon = prefs[Keys.APP_ICON]?.let { raw ->
+                    runCatching { AppIcon.valueOf(raw) }.getOrNull()
+                } ?: AppIcon.DEFAULT,
+                enabledAppIcons = prefs[Keys.ENABLED_APP_ICONS]?.mapNotNull { raw ->
+                    runCatching { AppIcon.valueOf(raw) }.getOrNull()
+                }?.toSet()?.takeIf { it.isNotEmpty() }
+                    ?: setOf(
+                        prefs[Keys.APP_ICON]?.let { raw ->
+                            runCatching { AppIcon.valueOf(raw) }.getOrNull()
+                        } ?: AppIcon.DEFAULT
+                    ),
             )
         }
 
@@ -85,6 +100,21 @@ class SettingsPreferencesDataSource @Inject constructor(
             it[Keys.SCHEDULE_ENABLED] = enabled
             it[Keys.SCHEDULE_START_HOUR] = startHour.coerceIn(0, 23)
             it[Keys.SCHEDULE_END_HOUR] = endHour.coerceIn(0, 23)
+        }
+    }
+
+    suspend fun setAppIcon(icon: AppIcon) {
+        dataStore.edit {
+            it[Keys.APP_ICON] = icon.name
+            it[Keys.ENABLED_APP_ICONS] = setOf(icon.name)
+        }
+    }
+
+    suspend fun setEnabledAppIcons(icons: Set<AppIcon>) {
+        val safeIcons = icons.ifEmpty { setOf(AppIcon.DEFAULT) }
+        dataStore.edit {
+            it[Keys.APP_ICON] = safeIcons.first().name
+            it[Keys.ENABLED_APP_ICONS] = safeIcons.map { icon -> icon.name }.toSet()
         }
     }
 }

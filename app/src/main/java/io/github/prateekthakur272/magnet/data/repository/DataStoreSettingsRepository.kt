@@ -1,6 +1,7 @@
 package io.github.prateekthakur272.magnet.data.repository
 
 import io.github.prateekthakur272.magnet.data.local.prefs.SettingsPreferencesDataSource
+import io.github.prateekthakur272.magnet.domain.model.AppIcon
 import io.github.prateekthakur272.magnet.domain.model.AppSettings
 import io.github.prateekthakur272.magnet.domain.model.VideoFormatOption
 import io.github.prateekthakur272.magnet.domain.repository.SettingsRepository
@@ -41,5 +42,13 @@ class DataStoreSettingsRepository @Inject constructor(
 
     override suspend fun setSchedule(enabled: Boolean, startHour: Int, endHour: Int) {
         dataSource.setSchedule(enabled, startHour, endHour)
+    }
+
+    override suspend fun setAppIcon(icon: AppIcon) {
+        dataSource.setAppIcon(icon)
+    }
+
+    override suspend fun setEnabledAppIcons(icons: Set<AppIcon>) {
+        dataSource.setEnabledAppIcons(icons)
     }
 }

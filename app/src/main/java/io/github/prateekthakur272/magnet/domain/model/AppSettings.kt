@@ -10,4 +10,6 @@ data class AppSettings(
     val scheduleEnabled: Boolean = false,
     val scheduleStartHour: Int = 22,
     val scheduleEndHour: Int = 6,
+    val appIcon: AppIcon = AppIcon.DEFAULT,
+    val enabledAppIcons: Set<AppIcon> = setOf(AppIcon.DEFAULT),
 )

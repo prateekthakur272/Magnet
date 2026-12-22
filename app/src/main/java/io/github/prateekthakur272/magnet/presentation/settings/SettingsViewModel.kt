@@ -1,9 +1,12 @@
 package io.github.prateekthakur272.magnet.presentation.settings
 
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import io.github.prateekthakur272.magnet.domain.model.AppIcon
 import io.github.prateekthakur272.magnet.domain.model.AppSettings
 import io.github.prateekthakur272.magnet.domain.model.DownloadStatus
 import io.github.prateekthakur272.magnet.domain.model.VideoFormatOption
@@ -13,6 +16,7 @@ import io.github.prateekthakur272.magnet.domain.repository.SettingsRepository
 import io.github.prateekthakur272.magnet.engine.backup.BackupManager
 import io.github.prateekthakur272.magnet.engine.governance.GovernanceState
 import io.github.prateekthakur272.magnet.engine.governance.TransferGovernance
+import io.github.prateekthakur272.magnet.engine.util.AppIconManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -31,6 +35,7 @@ data class DownloadStats(
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
+    @param:ApplicationContext private val appContext: Context,
     private val settingsRepository: SettingsRepository,
     private val browserRepository: BrowserRepository,
     private val backupManager: BackupManager,
@@ -68,6 +73,22 @@ class SettingsViewModel @Inject constructor(
 
     private val _message = MutableStateFlow<String?>(null)
     val message: StateFlow<String?> = _message.asStateFlow()
+
+    init {
+        val osActiveIcon = AppIconManager.getActiveIcon(appContext)
+        viewModelScope.launch {
+            settingsRepository.setAppIcon(osActiveIcon)
+        }
+    }
+
+    fun selectAppIcon(icon: AppIcon) {
+        if (AppIconManager.getEnabledIcons(appContext) == setOf(icon) && settings.value.appIcon == icon) return
+        viewModelScope.launch {
+            AppIconManager.setEnabledIcons(appContext, setOf(icon))
+            settingsRepository.setAppIcon(icon)
+            _message.value = "App icon changed to ${icon.displayName}"
+        }
+    }
 
     fun setWifiOnly(enabled: Boolean) {
         viewModelScope.launch { settingsRepository.setWifiOnly(enabled) }
