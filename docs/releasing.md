@@ -21,12 +21,12 @@ Pass signing credentials via environment variables or a git-ignored `local.prope
 
 ```sh
 ./gradlew :app:assembleRelease    # Release APK
-./gradlew :app:bundleRelease      # Play Store AAB
 ```
 
-Artifacts are written to:
-- `app/build/outputs/apk/release/`
-- `app/build/outputs/bundle/release/`
+The APK is written to `app/build/outputs/apk/release/`.
+
+The release workflow publishes the signed APK, the R8 mapping file (`mapping-<tag>.txt`) and `SHA256SUMS.txt`.
+Keep the mapping file for each release: it is needed to read obfuscated crash stack traces.
 
 ## Release checklist
 
